@@ -5,6 +5,67 @@ app_description = "A food Manufacturing Company"
 app_email = "sruthi38655@gmail.com"
 app_license = "mit"
 
+doc_events = {
+    "Job Card": {
+        "validate": "zestora_foods.allergen.warn",
+    } , 
+    "Food Compliance Record": {
+        "validate": "zestora_foods.remainder.check"
+    } ,
+    "Issue" : {
+        "on_update" : "zestora_foods.complaint.revise_bom"
+    } , 
+        "Stock Entry": {
+        "validate": "zestora_foods.process_loss.find_loss",
+        "before_submit": "zestora_foods.api.check_loss",
+    },
+}
+
+scheduler_events = {
+    "daily": [
+        "zestora_foods.remainder.send_reminders" ,
+    ] , 
+    "cron": {
+        "30 8 * * 1-6": [
+            "zestora_foods.batch.batch_expiry" ,
+        ] ,
+    } ,
+    
+}
+
+app_include_js = [
+    "/assets/zestora_foods/js/ai_report.js"
+]
+
+doctype_js = {
+    "Issue": "public/js/issue.js",
+    "Delivery Note": "public/js/delivery.js",
+
+}
+
+
+fixtures = [
+    {
+        "dt": "Custom Field",
+        "filters": [["module", "=", "zestora_foods"]]
+    },
+    {
+        "dt": "Workflow",
+        "filters": [["name", "in", ["Recipe Change Workflow"]]]
+    },
+    {
+        "dt": "Workflow State"
+    },
+    {
+        "dt": "Workflow Action Master"
+    },
+    {
+        "dt": "Property Setter",
+        "filters": [["module", "=", "zestora_foods"]]
+    }
+]
+
+
 # Apps
 # ------------------
 
